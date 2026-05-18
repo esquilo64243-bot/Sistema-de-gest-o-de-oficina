@@ -182,34 +182,3 @@ body{
 
 }
 
-/* BOTÃO TOGGLE */
-
-.toggle-sidebar{
-  background:#111827;
-  border:1px solid #374151;
-  color:#fff;
-  font-size:22px;
-  width:40px;
-  height:40px;
-  border-radius:10px;
-  cursor:pointer;
-  align-self:flex-end;
-  transition:0.3s;
-}
-
-.toggle-sidebar:hover{
-  background:#dc2626;
-}
-
-/* SIDEBAR RECOLHIDA */
-
-.sidebar.collapsed{
-  width:80px;
-  padding:30px 10px;
-}
-
-.sidebar.collapsed .logo h2,
-.sidebar.collapsed .logo span,
-.sidebar.collapsed .menu a{
-  display:none;
-}

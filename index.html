@@ -3,58 +3,92 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ordem de Serviço</title>
+
+    <title>Painel de Gestão Oficina</title>
 
     <link rel="stylesheet" href="./style.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
   </head>
 
   <body>
-    <main class="container">
-      <header>
-        <h1>Ordem de Serviço</h1>
-        <p>Cadastro e controle de serviços da oficina</p>
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+      <div class="logo">
+        <h2>OFICINA</h2>
+        <span>GESTÃO</span>
+      </div>
+
+      <nav class="menu">
+        <a href="../HOME/home.html">Dashboard</a>
+        <a href="../02_PENDENCIA/pendencia.html">Pendências</a>
+        <a href="../03_ORDEM_SERVICO/os.html">Ordem de Serviço</a>
+        <a href="../04_DOCUMENTOS/documento.html">Documentos</a>
+      </nav>
+    </aside>
+
+    <!-- CONTEÚDO -->
+
+    <main class="main">
+      <!-- TOPO -->
+
+      <header class="topbar">
+        <div>
+          <h1>Painel de Gestão Oficina</h1>
+
+          <p>Controle total da oficina</p>
+        </div>
       </header>
 
-      <!-- FORMULÁRIO -->
-      <section class="form">
-        <input type="text" id="cliente" placeholder="Responsável" />
-        <input type="text" id="veiculo" placeholder="Máquina" />
-        <input type="text" id="servico" placeholder="Serviço" />
+      <!-- CARDS -->
 
-        <select id="status">
-          <option value="Em análise">Em análise</option>
-          <option value="Em manutenção">Em manutenção</option>
-          <option value="Aguardando peça">Aguardando peça</option>
-          <option value="Finalizado">Finalizado</option>
-        </select>
+      <section class="cards">
+        <div class="card">
+          <h3>Ordens de Serviço</h3>
+          <p>24 abertas</p>
+        </div>
 
-        <button id="addOS">Criar OS</button>
+        <div class="card">
+          <h3>Equipe Operante</h3>
+          <p>12</p>
+        </div>
+
+        <div class="card">
+          <h3>Peças em Estoque</h3>
+          <p>542 itens</p>
+        </div>
+
+        <div class="card">
+          <h3>Faturamento</h3>
+          <p>R$ 18.450</p>
+        </div>
       </section>
 
-      <!-- LISTA DE OS -->
-      <section id="listaOS" class="lista"></section>
+      <!-- ÁREA GRANDE -->
+
+      <section class="painel-grid">
+        <div class="painel-box">
+          <h2>Oficina Hoje</h2>
+
+          <p>Espaço para gráficos, movimentações e produtividade.</p>
+        </div>
+
+        <div class="painel-box">
+          <h2>Próximas Manutenções</h2>
+
+          <p>Área para maquinas agendadas.</p>
+        </div>
+      </section>
     </main>
 
-    <!-- MODAL DE VISUALIZAÇÃO -->
-    <div class="modal" id="modal">
-      <div class="modal-content">
-        <h2 id="mTitulo"></h2>
-
-        <p id="mCliente"></p>
-        <p id="mVeiculo"></p>
-        <p id="mServico"></p>
-        <p id="mStatus"></p>
-
-        <button class="close" id="fecharModal">Fechar</button>
-      </div>
-    </div>
-
-    <!-- SCRIPTS -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script src="./script.js"></script>
+    <script type="module" src="./js/script.js"></script>
   </body>
 </html>
