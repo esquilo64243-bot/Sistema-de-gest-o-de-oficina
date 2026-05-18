@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ordem de Serviço</title>
+
+    <link rel="stylesheet" href="./css/os.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <main class="container">
+      <header>
+        <h1>Ordem de Serviço</h1>
+        <p>Cadastro e controle de serviços da oficina</p>
+      </header>
+
+      <!-- FORMULÁRIO OS -->
+
+      <section class="form">
+        <input type="text" id="cliente" placeholder="Responsavél" />
+        <input type="text" id="veiculo" placeholder="Maquina" />
+        <input type="text" id="servico" placeholder="Serviço" />
+
+        <select id="status">
+          <option value="Em análise">Em análise</option>
+          <option value="Em manutenção">Em manutenção</option>
+          <option value="Aguardando peça">Aguardando peça</option>
+          <option value="Finalizado">Finalizado</option>
+        </select>
+
+        <button id="addOS">Criar OS</button>
+      </section>
+
+      <!-- LISTA OS -->
+
+      <section id="listaOS" class="lista"></section>
+    </main>
+
+    <!-- Modal -->
+
+    <div class="modal" id="modal">
+      <div class="modal-content">
+        <h2 id="mTitulo"></h2>
+
+        <p id="mCliente"></p>
+        <p id="mVeiculo"></p>
+        <p id="mServico"></p>
+        <p id="mStatus"></p>
+
+        <button class="close" id="fecharModal">Fechar</button>
+      </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <script src="./js/os.js"></script>
+  </body>
+</html>

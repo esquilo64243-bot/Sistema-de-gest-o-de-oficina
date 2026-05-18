@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Documentos - Oficina</title>
+
+    <link rel="stylesheet" href="./css/documento.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <main class="container">
+      <header>
+        <h1>Central de Documentos</h1>
+        <p>Criação de OS, relatórios e pedidos</p>
+      </header>
+
+      <!-- SELECT TIPO -->
+      <section class="box">
+        <label>Tipo de documento</label>
+
+        <select id="tipoDoc">
+          <option value="os">Ordem de Serviço</option>
+          <option value="relatorio">Relatório de Máquina</option>
+          <option value="compra">Pedido de Compra</option>
+        </select>
+      </section>
+
+      <!-- FORM DINÂMICO -->
+      <section class="form">
+        <input type="text" id="campo1" placeholder="" />
+        <input type="text" id="campo2" placeholder="" />
+        <input type="text" id="campo3" placeholder="" />
+
+        <button id="gerar">Gerar Documento</button>
+      </section>
+
+      <!-- LISTA -->
+      <section id="listaDocs" class="lista"></section>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script type="module" src="./js/documentos.js"></script>
+  </body>
+</html>

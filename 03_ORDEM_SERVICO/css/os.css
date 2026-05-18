@@ -1,0 +1,142 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Inter",sans-serif;
+}
+
+body{
+  background:#111827;
+  color:#fff;
+  padding:30px;
+}
+
+.container{
+  max-width:1000px;
+  margin:auto;
+}
+
+header h1{
+  color:#fca5a5;
+  font-size:32px;
+}
+
+header p{
+  color:#9ca3af;
+  margin-bottom:20px;
+}
+
+/* FORM */
+
+.form{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:10px;
+  margin-bottom:20px;
+}
+
+.form input,
+.form select{
+  padding:12px;
+  border-radius:10px;
+  border:1px solid #374151;
+  background:#1f2937;
+  color:#fff;
+}
+
+.form button{
+  background:#dc2626;
+  border:none;
+  border-radius:10px;
+  color:#fff;
+  cursor:pointer;
+  font-weight:600;
+}
+
+/* OS CARD */
+
+.os{
+  background:#1f2937;
+  border:1px solid #374151;
+  border-left:5px solid #dc2626;
+  padding:15px;
+  border-radius:10px;
+  margin-bottom:10px;
+}
+
+.os h3{
+  color:#fca5a5;
+  margin-bottom:5px;
+}
+
+.status{
+  margin-top:8px;
+  font-size:14px;
+  color:#9ca3af;
+}
+
+/* STATUS CORES */
+
+.Em\ análise{
+  border-left-color:#f59e0b;
+}
+
+.Em\ manutenção{
+  border-left-color:#ef4444;
+}
+
+.Aguardando\ peça{
+  border-left-color:#3b82f6;
+}
+
+.Finalizado{
+  border-left-color:#22c55e;
+}
+
+/* MODAL FUNDO */
+
+.modal{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.7);
+  display:none;
+  justify-content:center;
+  align-items:center;
+}
+
+/* CONTEÚDO */
+
+.modal-content{
+  background:#1f2937;
+  padding:25px;
+  border-radius:12px;
+  width:400px;
+  border:1px solid #374151;
+}
+
+.modal-content h2{
+  color:#fca5a5;
+  margin-bottom:10px;
+}
+
+.modal-content p{
+  margin:6px 0;
+  color:#fff;
+}
+
+.close{
+  margin-top:15px;
+  background:#dc2626;
+  border:none;
+  color:#fff;
+  padding:8px 12px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+.modal{
+  display:none;
+}

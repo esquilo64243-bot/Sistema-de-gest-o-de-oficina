@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pendências - Oficina</title>
+
+    <link rel="stylesheet" href="./css/pendencia.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <main class="container">
+      <header>
+        <h1>Pendências da Oficina</h1>
+        <p>Controle de tudo que está aguardando solução</p>
+      </header>
+
+      <!-- INPUT NOVA PENDÊNCIA -->
+
+      <section class="form-area">
+        <input
+          type="text"
+          id="pendenciaInput"
+          placeholder="Ex: Cliente X aguardando peça de freio"
+        />
+        <button id="addBtn">Adicionar</button>
+      </section>
+
+      <!-- LISTA -->
+
+      <section class="list-area" id="listaPendencias"></section>
+    </main>
+
+    <script type="module" src="./js/pendencia.js"></script>
+  </body>
+</html>
