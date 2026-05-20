@@ -1,40 +1,182 @@
 <!doctype html>
-<html lang="pt-br">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pendências - Oficina</title>
-
-    <link rel="stylesheet" href="./css/pendencia.css" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap"
-      rel="stylesheet"
-    />
+    <title>Pendências | AGM Oficina</title>
+    <link rel="stylesheet" href="css/pendencia.css" />
   </head>
-
   <body>
-    <main class="container">
-      <header>
-        <h1>Pendências da Oficina</h1>
-        <p>Controle de tudo que está aguardando solução</p>
-      </header>
+    <aside class="sidebar">
+      <div class="logo-area">
+        <img src="../assets/logo_SM.webp" alt="Logo Serra Morena" />
+        <h2>Oficina</h2>
+      </div>
 
-      <!-- INPUT NOVA PENDÊNCIA -->
+      <nav>
+        <a href="../01_HOME/home.html"> Home</a>
+        <a href="#" class="ativo"> Pendências</a>
+        <a href="../03_OS/os.html"> Ordens de Serviço</a>
+      </nav>
+    </aside>
 
-      <section class="form-area">
-        <input
-          type="text"
-          id="pendenciaInput"
-          placeholder="Ex: Cliente X aguardando peça de freio"
-        />
-        <button id="addBtn">Adicionar</button>
+    <main class="conteudo">
+      <section class="painel-principal">
+        <div class="area-prioridades">
+          <header class="topo-pendencias">
+            <div>
+              <h1>Prioridades</h1>
+              <p>Controle das pendências abertas por nível de prioridade</p>
+            </div>
+
+            <button id="abrirModalPendencia" class="btn-nova">
+              + Nova Pendência
+            </button>
+          </header>
+
+          <div class="filtros-principais">
+            <input
+              type="text"
+              id="filtroBuscaPendencia"
+              placeholder="Buscar por nome, máquina ou responsável"
+            />
+
+            <select id="filtroStatusPendencia">
+              <option value="">Todas abertas</option>
+              <option>Aberta</option>
+              <option>Em andamento</option>
+            </select>
+          </div>
+
+          <section class="kanban">
+            <div class="coluna urgente" data-prioridade="Urgente">
+              <h2>Urgente</h2>
+              <div id="listaUrgente" class="lista-coluna"></div>
+            </div>
+
+            <div class="coluna alta" data-prioridade="Alta">
+              <h2>Alta</h2>
+              <div id="listaAlta" class="lista-coluna"></div>
+            </div>
+
+            <div class="coluna media" data-prioridade="Média">
+              <h2>Média</h2>
+              <div id="listaMedia" class="lista-coluna"></div>
+            </div>
+
+            <div class="coluna baixa" data-prioridade="Baixa">
+              <h2>Baixa</h2>
+              <div id="listaBaixa" class="lista-coluna"></div>
+            </div>
+          </section>
+        </div>
+
+        <aside class="historico" id="areaConcluido">
+          <aside class="historico" id="areaConcluido">
+          <p>Histórico de atividades finalizadas</p>
+
+          <div class="filtros-historico">
+            <input
+              type="text"
+              id="filtroHistoricoBusca"
+              placeholder="Buscar no histórico"
+            />
+            <input type="date" id="filtroHistoricoData" />
+          </div>
+
+          <div id="listaConcluidas" class="lista-concluidas"></div>
+        </aside>
       </section>
-
-      <!-- LISTA -->
-
-      <section class="list-area" id="listaPendencias"></section>
     </main>
 
-    <script type="module" src="./js/pendencia.js"></script>
+    <div id="modalPendencia" class="modal oculto">
+      <div class="modal-card modal-form">
+        <h2>Nova Pendência</h2>
+
+        <label>Título</label>
+        <input
+          type="text"
+          id="tituloPendencia"
+          placeholder="Ex: Vazamento hidráulico"
+        />
+
+        <label>Máquina / Setor</label>
+        <input
+          type="text"
+          id="maquinaPendencia"
+          placeholder="Ex: Guindaste LHM 280"
+        />
+
+        <label>Responsável</label>
+        <input
+          type="text"
+          id="responsavelPendencia"
+          placeholder="Ex: João Silva"
+        />
+
+        <label>Prioridade</label>
+        <select id="prioridadePendencia">
+          <option>Urgente</option>
+          <option>Alta</option>
+          <option>Média</option>
+          <option>Baixa</option>
+        </select>
+
+        <label>Status</label>
+        <select id="statusPendencia">
+          <option>Aberta</option>
+          <option>Em andamento</option>
+          <option>Concluída</option>
+        </select>
+
+        <label>Prazo</label>
+        <input type="date" id="prazoPendencia" />
+
+        <label>Descrição</label>
+        <textarea id="descricaoPendencia"></textarea>
+
+        <label>Observações</label>
+        <textarea id="observacoesPendencia"></textarea>
+
+        <div class="modal-botoes">
+          <button id="salvarPendencia">Salvar</button>
+          <button id="fecharModalPendencia" class="btn-cancelar">
+            Cancelar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="modalDetalhesPendencia" class="modal oculto">
+      <div class="modal-card modal-detalhes">
+        <h2 id="detalheTituloPendencia">Detalhes da Pendência</h2>
+        <div id="conteudoDetalhesPendencia" class="detalhes"></div>
+
+        <div class="modal-botoes">
+          <button id="marcarConcluida">Marcar como concluída</button>
+          <button id="fecharDetalhesPendencia" class="btn-cancelar">
+            Fechar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="modalExcluirPendencia" class="modal oculto">
+      <div class="modal-card">
+        <h2>Excluir Pendência</h2>
+        <p>Tem certeza que deseja excluir esta pendência?</p>
+
+        <div class="modal-botoes">
+          <button id="confirmarExcluirPendencia" class="btn-excluir">
+            Sim, excluir
+          </button>
+          <button id="cancelarExcluirPendencia" class="btn-cancelar">
+            Cancelar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="js/pendencia.js"></script>
   </body>
 </html>

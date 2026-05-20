@@ -1,0 +1,307 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+:root{
+  --bg:#0b0b0c;
+  --bg-soft:#151517;
+  --card:#1b1b1d;
+  --card-2:#232326;
+
+  --text:#ffffff;
+  --muted:#b5b5b5;
+
+  --red:#b30000;
+  --red-light:#e00000;
+
+  --border:rgba(255,255,255,.08);
+
+  --shadow:
+    0 18px 40px rgba(0,0,0,.35);
+}
+
+body{
+  display:flex;
+  min-height:100vh;
+
+  background:
+    radial-gradient(circle at top left,rgba(179,0,0,.15),transparent 28%),
+    linear-gradient(135deg,#090909,#121212 60%,#090909);
+
+  color:var(--text);
+}
+
+/* SIDEBAR */
+
+.sidebar{
+  width:270px;
+
+  background:
+    linear-gradient(180deg,#1a1a1a,#101010);
+
+  border-right:1px solid var(--border);
+
+  box-shadow:
+    8px 0 30px rgba(0,0,0,.35);
+
+  padding:25px;
+
+  display:flex;
+  flex-direction:column;
+}
+
+.logo-area{
+  text-align:center;
+  margin-bottom:42px;
+}
+
+.logo-area img{
+  width:120px;
+  margin-bottom:10px;
+
+  filter:
+    drop-shadow(0 10px 18px rgba(0,0,0,.45));
+}
+
+.logo-area h2{
+  font-size:24px;
+  letter-spacing:.3px;
+}
+
+.sidebar nav{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+.sidebar nav a{
+  text-decoration:none;
+  color:#fff;
+
+  background:
+    rgba(255,255,255,.045);
+
+  border:1px solid var(--border);
+
+  padding:14px;
+
+  border-radius:13px;
+
+  transition:.25s;
+}
+
+.sidebar nav a:hover{
+  background:
+    linear-gradient(135deg,var(--red),#730000);
+
+  transform:translateX(5px);
+
+  box-shadow:
+    0 12px 28px rgba(179,0,0,.28);
+}
+
+/* CONTEÚDO */
+
+.conteudo{
+  flex:1;
+  padding:35px;
+
+  display:flex;
+  flex-direction:column;
+}
+
+/* TOPO */
+
+.topo{
+  margin-bottom:32px;
+}
+
+.topo h1{
+  font-size:38px;
+  margin-bottom:6px;
+  letter-spacing:.3px;
+}
+
+.topo p{
+  color:var(--muted);
+  font-size:15px;
+}
+
+/* CARDS */
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:22px;
+
+  margin-bottom:32px;
+}
+
+.card{
+  background:
+    linear-gradient(180deg,#232326,#1a1a1c);
+
+  border:1px solid var(--border);
+
+  border-left:5px solid var(--red);
+
+  padding:25px;
+
+  border-radius:18px;
+
+  box-shadow:var(--shadow);
+
+  transition:.25s;
+}
+
+.card:hover{
+  transform:translateY(-4px);
+
+  background:
+    linear-gradient(180deg,#2b2b2f,#202023);
+
+  box-shadow:
+    0 22px 45px rgba(0,0,0,.42);
+}
+
+.card span{
+  font-size:32px;
+
+  filter:
+    drop-shadow(0 6px 10px rgba(0,0,0,.25));
+}
+
+.card h3{
+  font-size:36px;
+  margin:16px 0 6px;
+}
+
+.card p{
+  color:#cfcfcf;
+  font-size:15px;
+}
+
+/* PAINEL */
+
+.painel{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:22px;
+}
+
+.painel-card{
+  background:
+    linear-gradient(180deg,#202022,#18181a);
+
+  border:1px solid var(--border);
+
+  padding:26px;
+
+  border-radius:18px;
+
+  box-shadow:var(--shadow);
+}
+
+.painel-card h2{
+  margin-bottom:22px;
+
+  color:#ff4d4d;
+
+  font-size:24px;
+
+  letter-spacing:.3px;
+}
+
+.linha{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  margin-bottom:15px;
+  padding-bottom:12px;
+
+  border-bottom:1px solid rgba(255,255,255,.08);
+
+  transition:.2s;
+}
+
+.linha:hover{
+  padding-left:6px;
+}
+
+.linha span{
+  color:#d8d8d8;
+}
+
+.painel-card ul{
+  list-style:none;
+}
+
+.painel-card ul li{
+  padding:13px 0;
+
+  border-bottom:1px solid rgba(255,255,255,.08);
+
+  color:#d0d0d0;
+
+  transition:.2s;
+}
+
+.painel-card ul li:hover{
+  padding-left:6px;
+  color:#fff;
+}
+
+/* FOOTER */
+
+.footer{
+  margin-top:auto;
+
+  text-align:center;
+
+  padding-top:34px;
+
+  color:#7d7d7d;
+
+  font-size:14px;
+}
+
+/* SCROLL */
+
+::-webkit-scrollbar{
+  width:9px;
+  height:9px;
+}
+
+::-webkit-scrollbar-thumb{
+  background:#3a3a3a;
+  border-radius:20px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+  background:#5a5a5a;
+}
+
+/* RESPONSIVO */
+
+@media(max-width:900px){
+
+  body{
+    flex-direction:column;
+  }
+
+  .sidebar{
+    width:100%;
+
+    border-right:none;
+    border-bottom:3px solid var(--red);
+  }
+
+  .painel{
+    grid-template-columns:1fr;
+  }
+
+}

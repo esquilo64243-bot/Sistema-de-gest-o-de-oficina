@@ -1,93 +1,48 @@
 <!doctype html>
-<html lang="pt-br">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Oficina | Login</title>
 
-    <title>Painel de Gestão Oficina</title>
-
-    <link rel="stylesheet" href="./style.css" />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="stylesheet" href="login.css" />
   </head>
-
   <body>
-    <!-- SIDEBAR -->
-
-    <aside class="sidebar">
-      <div class="logo">
-        <h2>OFICINA</h2>
-        <span>GESTÃO</span>
-      </div>
-
-      <nav class="menu">
-        <a href="../02_PENDENCIA/pendencia.html">Pendências</a>
-        <a href="../03_ORDEM_SERVICO/os.html">Ordem de Serviço</a>
-        <a href="../04_DOCUMENTOS/documento.html">Documentos</a>
-      </nav>
-    </aside>
-
-    <!-- CONTEÚDO -->
-
-    <main class="main">
-      <!-- TOPO -->
-
-      <header class="topbar">
-        <div>
-          <h1>Painel de Gestão Oficina</h1>
-
-          <p>Controle total da oficina</p>
-        </div>
-      </header>
-
-      <!-- CARDS -->
-
-      <section class="cards">
-        <div class="card">
-          <h3>Ordens de Serviço</h3>
-          <p>24 abertas</p>
+    <main class="login-container">
+      <section class="login-card">
+        <div class="logo-area">
+          <img src="assets/logo_SM.webp" alt="Logo Serra Morena" class="logo" />
+          <p>Sistema de Gestão da Oficina</p>
         </div>
 
-        <div class="card">
-          <h3>Equipe Operante</h3>
-          <p>12</p>
-        </div>
+        <form id="formLogin" class="form-login">
+          <div class="campo">
+            <label for="email">E-mail</label>
+            <input
+              type="email"
+              id="email"
+              placeholder="Digite seu e-mail"
+              required
+            />
+          </div>
 
-        <div class="card">
-          <h3>Peças em Estoque</h3>
-          <p>542 itens</p>
-        </div>
+          <div class="campo">
+            <label for="senha">Senha</label>
+            <input
+              type="password"
+              id="senha"
+              placeholder="Digite sua senha"
+              required
+            />
+          </div>
 
-        <div class="card">
-          <h3>Faturamento</h3>
-          <p>R$ 18.450</p>
-        </div>
-      </section>
+          <button type="submit">Entrar</button>
 
-      <!-- ÁREA GRANDE -->
-
-      <section class="painel-grid">
-        <div class="painel-box">
-          <h2>Oficina Hoje</h2>
-
-          <p>Espaço para gráficos, movimentações e produtividade.</p>
-        </div>
-
-        <div class="painel-box">
-          <h2>Próximas Manutenções</h2>
-
-          <p>Área para maquinas agendadas.</p>
-        </div>
+          <span id="mensagemErro"></span>
+        </form>
       </section>
     </main>
 
-    <script type="module" src="./js/script.js"></script>
+    <script type="module" src="login.js"></script>
   </body>
 </html>
