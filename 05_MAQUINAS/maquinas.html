@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadastro de Máquinas</title>
+
+  <link rel="stylesheet" href="./css/maquinas.css" />
+</head>
+<body>
+
+  <main class="container">
+    <header class="topo">
+      <div>
+        <h1>Máquinas</h1>
+        <p>Cadastro e controle das máquinas da oficina</p>
+      </div>
+
+      <button id="btnAbrirModal" class="btn-principal">
+        + Nova Máquina
+      </button>
+    </header>
+
+    <section class="resumo">
+      <div class="card-resumo">
+        <span>Total de Máquinas</span>
+        <strong id="totalMaquinas">0</strong>
+      </div>
+
+      <div class="card-resumo">
+        <span>Máquinas Ativas</span>
+        <strong id="maquinasAtivas">0</strong>
+      </div>
+
+      <div class="card-resumo">
+        <span>Em Manutenção</span>
+        <strong id="maquinasManutencao">0</strong>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="titulo-secao">Máquinas Cadastradas</h2>
+      <div id="listaMaquinas" class="grid-maquinas"></div>
+    </section>
+  </main>
+
+  <div id="modalMaquina" class="modal">
+    <div class="modal-content">
+      <button id="btnFecharModal" class="btn-fechar">×</button>
+
+      <h2>Cadastrar Máquina</h2>
+
+      <div class="form-grid">
+        <input id="nomeMaquina" type="text" placeholder="Nome da máquina. Ex: Guindaste 280" />
+        <input id="codigoMaquina" type="text" placeholder="Código / número. Ex: 280" />
+        <input id="tipoMaquina" type="text" placeholder="Tipo. Ex: Guindaste" />
+        <input id="setorMaquina" type="text" placeholder="Setor. Ex: Oficina" />
+
+        <select id="statusMaquina">
+          <option value="Ativa">Ativa</option>
+          <option value="Em manutenção">Em manutenção</option>
+          <option value="Parada">Parada</option>
+        </select>
+
+        <textarea id="obsMaquina" placeholder="Observação"></textarea>
+      </div>
+
+      <button id="btnSalvarMaquina" class="btn-salvar">
+        Salvar Máquina
+      </button>
+    </div>
+  </div>
+
+  <script type="module" src="./js/maquinas.js"></script>
+</body>
+</html>

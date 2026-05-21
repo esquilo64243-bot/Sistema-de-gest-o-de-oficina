@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Ordens de Serviço | Oficina</title>
+
+    <link rel="stylesheet" href="css/os.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="logo-area">
+        <img src="../assets/logo_SM.webp" alt="Logo Serra Morena" />
+        <h2>Oficina</h2>
+      </div>
+
+      <nav>
+        <a href="../01_HOME/home.html"> Home</a>
+        <a href="#" class="ativo" id="btnCriarOS"> Criar OS</a>
+        <a href="#" id="btnGerenciarOS"> Gerenciamento de OS</a>
+      </nav>
+    </aside>
+
+    <main class="conteudo">
+      <section id="areaCriarOS" class="area">
+        <div class="formulario">
+          <h1>Criar Ordem de Serviço</h1>
+
+          <label>Número da OS</label>
+          <input type="text" id="numeroOS" placeholder="Ex: OS-001" />
+
+          <label>Data</label>
+          <input type="date" id="dataOS" />
+
+          <label>Máquina / Equipamento</label>
+          <input
+            type="text"
+            id="maquinaOS"
+            placeholder="Ex: Guindaste LHM 280"
+          />
+
+          <label>Tipo de Serviço</label>
+          <select id="tipoServico">
+            <option value="">Selecione</option>
+            <option>Preventiva</option>
+            <option>Corretiva</option>
+            <option>Inspeção</option>
+            <option>Troca de óleo</option>
+            <option>Elétrica</option>
+            <option>Mecânica</option>
+            <option>Outro</option>
+          </select>
+
+          <label>Prioridade</label>
+          <select id="prioridadeOS">
+            <option>Baixa</option>
+            <option>Média</option>
+            <option>Alta</option>
+            <option>Urgente</option>
+          </select>
+
+          <label>Status</label>
+          <select id="statusOS">
+            <option>Aberta</option>
+            <option>Em andamento</option>
+            <option>Fechada</option>
+          </select>
+
+          <label>Horímetro</label>
+          <input type="text" id="horimetroOS" placeholder="Ex: 1250h" />
+
+          <label>Solicitante / Encarregado</label>
+          <input type="text" id="solicitanteOS" />
+
+          <label>Responsável Técnico</label>
+          <input type="text" id="responsavelOS" />
+
+          <label>Técnico de Segurança</label>
+          <input type="text" id="tecnicoSegurancaOS" />
+
+          <label>Equipe Executora</label>
+          <textarea
+            id="equipeOS"
+            placeholder="Ex: João, Pedro, Carlos"
+          ></textarea>
+
+          <label>Descrição do Serviço</label>
+          <textarea id="descricaoOS"></textarea>
+
+          <label>Serviço Realizado</label>
+          <textarea id="servicoRealizadoOS"></textarea>
+
+          <label>Peças Utilizadas</label>
+          <textarea id="pecasOS"></textarea>
+
+          <label>Observações</label>
+          <textarea id="observacoesOS"></textarea>
+
+          <div class="botoes">
+            <button id="salvarOS">Salvar OS</button>
+            <button id="exportarPDF">Exportar PDF</button>
+            <button id="limparOS" class="secundario">Limpar</button>
+          </div>
+        </div>
+
+        <div class="preview">
+          <div id="folhaOS" class="folha">
+            <div class="cabecalho">
+              <img src="../assets/logo_SM.webp" alt="Logo" />
+              <div>
+                <h2>ORDEM DE SERVIÇO</h2>
+                <p>Oficina - Serra Morena</p>
+              </div>
+            </div>
+
+            <div class="info-grid">
+              <p><strong>Nº OS:</strong> <span id="pNumeroOS">---</span></p>
+              <p><strong>Data:</strong> <span id="pDataOS">---</span></p>
+              <p><strong>Máquina:</strong> <span id="pMaquinaOS">---</span></p>
+              <p><strong>Tipo:</strong> <span id="pTipoServico">---</span></p>
+              <p>
+                <strong>Prioridade:</strong> <span id="pPrioridadeOS">---</span>
+              </p>
+              <p><strong>Status:</strong> <span id="pStatusOS">---</span></p>
+              <p>
+                <strong>Horímetro:</strong> <span id="pHorimetroOS">---</span>
+              </p>
+              <p>
+                <strong>Solicitante:</strong>
+                <span id="pSolicitanteOS">---</span>
+              </p>
+              <p>
+                <strong>Responsável:</strong>
+                <span id="pResponsavelOS">---</span>
+              </p>
+              <p>
+                <strong>Téc. Segurança:</strong>
+                <span id="pTecnicoSegurancaOS">---</span>
+              </p>
+            </div>
+
+            <div class="bloco">
+              <h3>Equipe Executora</h3>
+              <p id="pEquipeOS">---</p>
+            </div>
+
+            <div class="bloco">
+              <h3>Descrição do Serviço</h3>
+              <p id="pDescricaoOS">---</p>
+            </div>
+
+            <div class="bloco">
+              <h3>Serviço Realizado</h3>
+              <p id="pServicoRealizadoOS">---</p>
+            </div>
+
+            <div class="bloco">
+              <h3>Peças Utilizadas</h3>
+              <p id="pPecasOS">---</p>
+            </div>
+
+            <div class="bloco">
+              <h3>Observações</h3>
+              <p id="pObservacoesOS">---</p>
+            </div>
+
+            <div class="assinaturas">
+              <div>
+                <span></span>
+                <p>Solicitante</p>
+              </div>
+
+              <div>
+                <span></span>
+                <p>Responsável Técnico</p>
+              </div>
+
+              <div>
+                <span></span>
+                <p>Téc. Segurança</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="areaGerenciarOS" class="area oculto">
+        <h1>Gerenciamento de OS</h1>
+
+        <div class="filtros">
+          <input
+            type="text"
+            id="filtroBusca"
+            placeholder="Buscar por máquina ou serviço"
+          />
+
+          <select id="filtroStatus">
+            <option value="">Todos os status</option>
+            <option>Aberta</option>
+            <option>Em andamento</option>
+            <option>Fechada</option>
+          </select>
+
+          <select id="filtroTipo">
+            <option value="">Todos os tipos</option>
+            <option>Preventiva</option>
+            <option>Corretiva</option>
+            <option>Inspeção</option>
+            <option>Troca de óleo</option>
+            <option>Elétrica</option>
+            <option>Mecânica</option>
+            <option>Outro</option>
+          </select>
+
+          <input type="date" id="filtroData" />
+        </div>
+
+        <div id="listaOS" class="lista-os"></div>
+      </section>
+    </main>
+
+    <!-- Modals -->
+    <div id="modalExcluir" class="modal oculto">
+      <div class="modal-card">
+        <h2>Excluir Ordem de Serviço</h2>
+        <p>Tem certeza que deseja excluir esta OS?</p>
+
+        <div class="modal-botoes">
+          <button id="confirmarExcluir" class="btn-excluir">
+            Sim, excluir
+          </button>
+
+          <button id="cancelarExcluir" class="btn-cancelar">Cancelar</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="modalDetalhesOS" class="modal oculto">
+      <div class="modal-card modal-detalhes">
+        <h2 id="detalheTitulo">Detalhes da OS</h2>
+
+        <div id="conteudoDetalhesOS" class="detalhes-os"></div>
+
+        <button id="fecharDetalhesOS" class="btn-cancelar">Fechar</button>
+      </div>
+    </div>
+
+    <script type="module" src="js/os.js"></script>
+  </body>
+</html>
