@@ -9,19 +9,27 @@
     <link rel="stylesheet" href="css/os.css" />
   </head>
   <body>
-    <aside class="sidebar">
+    <button id="toggleSidebar" class="toggle-sidebar">☰</button>
+    <aside class="sidebar" id="sidebar">
       <div class="logo-area">
         <img src="../assets/logo_SM.webp" alt="Logo Serra Morena" />
-        <h2>Oficina</h2>
+        <h2 class="texto-menu">Oficina</h2>
       </div>
 
       <nav>
-        <a href="../01_HOME/home.html"> Home</a>
-        <a href="#" class="ativo" id="btnCriarOS"> Criar OS</a>
-        <a href="#" id="btnGerenciarOS"> Gerenciamento de OS</a>
+        <a href="../01_HOME/home.html">
+          <span class="texto-menu">Home</span>
+        </a>
+
+        <a href="#" class="ativo" id="btnCriarOS">
+          <span class="texto-menu">Criar OS</span>
+        </a>
+
+        <a href="#" id="btnGerenciarOS">
+          <span class="texto-menu">Gerenciamento</span>
+        </a>
       </nav>
     </aside>
-
     <main class="conteudo">
       <section id="areaCriarOS" class="area">
         <div class="formulario">

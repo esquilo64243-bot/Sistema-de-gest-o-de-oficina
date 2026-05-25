@@ -12,6 +12,16 @@ import {
 
 import { db } from "../../firebase.js";
 
+const sidebar =
+  document.getElementById("sidebar");
+
+const toggleSidebar =
+  document.getElementById("toggleSidebar");
+
+toggleSidebar.addEventListener("click", () => {
+  sidebar.classList.toggle("aberta");
+});
+
 const abrirModalPendencia =
   document.getElementById("abrirModalPendencia");
 

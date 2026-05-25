@@ -113,6 +113,12 @@ const filtroData =
 let ordensServico = [];
 
 /* MENU */
+const sidebar = document.getElementById("sidebar");
+const toggleSidebar = document.getElementById("toggleSidebar");
+
+toggleSidebar.addEventListener("click", () => {
+  sidebar.classList.toggle("aberta");
+});
 
 btnCriarOS.addEventListener("click", () => {
   areaCriarOS.classList.remove("oculto");
@@ -192,6 +198,37 @@ salvarOS.addEventListener("click", async () => {
 
   if(!campos.numeroOS.value || !campos.dataOS.value || !campos.maquinaOS.value){
     alert("Preencha pelo menos número da OS, data e máquina.");
+    return;
+  }
+
+    // VERIFICA SE JÁ EXISTE UMA OS COM O MESMO NÚMERO
+
+  const numeroDigitado =
+    campos.numeroOS.value.trim();
+
+  const verificarQuery = query(
+    collection(db, "ordensServico")
+  );
+
+  const verificarSnapshot =
+    await getDocs(verificarQuery);
+
+  const osExistente =
+    verificarSnapshot.docs.find((doc) => {
+
+      return (
+        doc.data().numero?.trim().toLowerCase()
+        === numeroDigitado.toLowerCase()
+      );
+
+    });
+
+  if(osExistente){
+
+    alert("Já existe uma Ordem de Serviço com esse número.");
+
+    campos.numeroOS.focus();
+
     return;
   }
 

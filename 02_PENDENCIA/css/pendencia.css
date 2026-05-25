@@ -500,3 +500,43 @@ textarea{
     min-height:auto;
   }
 }
+
+/* SIDEBAR OVERLAY */
+
+.sidebar{
+  position:fixed;
+  left:0;
+  top:0;
+  width:270px;
+  height:100vh;
+  z-index:100;
+  transform:translateX(-100%);
+  transition:.3s ease;
+}
+
+.sidebar.aberta{
+  transform:translateX(0);
+}
+
+.toggle-sidebar{
+  position:fixed;
+  top:14px;
+  left:14px;
+  width:42px;
+  height:42px;
+  padding:0;
+  z-index:200;
+  border-radius:12px;
+  border:none;
+  color:#fff;
+  cursor:pointer;
+  font-size:20px;
+  background:#202020;
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.08);
+}
+
+.conteudo{
+  margin-left:0 !important;
+  padding-left:80px;
+}

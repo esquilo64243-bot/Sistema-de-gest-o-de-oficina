@@ -589,3 +589,62 @@ button.secundario{
     margin:0;
   }
 }
+
+/* SIDEBAR OVERLAY FINAL */
+
+.sidebar{
+  position:fixed;
+  left:0;
+  top:0;
+  width:270px;
+  height:100vh;
+  padding:25px;
+  z-index:100;
+  transform:translateX(-100%);
+  transition:.3s ease;
+}
+
+.sidebar.aberta{
+  transform:translateX(0);
+}
+
+.logo-area{
+  text-align:center;
+  margin-top:45px;
+  margin-bottom:35px;
+}
+
+.logo-area img{
+  width:120px;
+  margin-bottom:10px;
+}
+
+.toggle-sidebar{
+  position:fixed;
+  top:14px;
+  left:14px;
+  width:42px;
+  height:42px;
+  padding:0;
+  z-index:200;
+  border-radius:12px;
+  background:#202020;
+}
+
+.conteudo{
+  margin-left:0 !important;
+  padding-left:80px;
+}
+
+.sidebar::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(179,0,0,.12),
+      transparent 30%
+    );
+  pointer-events:none;
+}

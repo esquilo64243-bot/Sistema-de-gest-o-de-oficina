@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Máquinas | Oficina</title>
+    <link rel="stylesheet" href="./css/maquinas.css" />
+  </head>
+
+  <body>
+    <main class="pagina">
+      <header class="topo">
+        <div>
+          <h1>Máquinas / Equipamentos</h1>
+          <p>Cadastro, histórico de manutenção e documentos anexados.</p>
+        </div>
+
+        <button id="btnNovaMaquina" class="btn-principal">
+          + Nova Máquina
+        </button>
+      </header>
+
+      <section class="cards">
+        <div class="card">
+          <span>Total</span>
+          <strong id="totalMaquinas">0</strong>
+        </div>
+        <div class="card">
+          <span>Operando</span>
+          <strong id="totalOperando">0</strong>
+        </div>
+        <div class="card">
+          <span>Manutenção</span>
+          <strong id="totalManutencao">0</strong>
+        </div>
+        <div class="card">
+          <span>Paradas</span>
+          <strong id="totalParadas">0</strong>
+        </div>
+      </section>
+
+      <section class="painel">
+        <div class="painel-topo">
+          <h2>Lista de Máquinas</h2>
+          <input
+            id="buscaMaquina"
+            type="text"
+            placeholder="Buscar máquina..."
+          />
+        </div>
+
+        <div id="listaMaquinas" class="lista-maquinas"></div>
+      </section>
+    </main>
+
+    <!-- MODAL CADASTRO -->
+    <div id="modalMaquina" class="modal oculto">
+      <div class="modal-caixa">
+        <div class="modal-topo">
+          <h2 id="tituloModalMaquina">Cadastrar Máquina</h2>
+          <button class="btn-fechar" data-fechar="modalMaquina">×</button>
+        </div>
+
+        <form id="formMaquina" class="form-grid">
+          <input type="hidden" id="maquinaId" />
+
+          <label
+            >Nome da máquina
+            <input id="nome" required placeholder="Ex: Pá Carregadeira 01" />
+          </label>
+
+          <label
+            >Nº interno
+            <input id="numeroInterno" placeholder="Ex: AGM-001" />
+          </label>
+
+          <label
+            >Marca
+            <input id="marca" placeholder="Ex: Caterpillar" />
+          </label>
+
+          <label
+            >Modelo
+            <input id="modelo" placeholder="Ex: 938K" />
+          </label>
+
+          <label
+            >Ano
+            <input id="ano" type="number" placeholder="Ex: 2020" />
+          </label>
+
+          <label
+            >Horímetro
+            <input id="horimetro" type="number" placeholder="Ex: 4520" />
+          </label>
+
+          <label
+            >Status
+            <select id="status">
+              <option value="Operando">Operando</option>
+              <option value="Em manutenção">Em manutenção</option>
+              <option value="Parada">Parada</option>
+            </select>
+          </label>
+
+          <label
+            >Responsável
+            <input id="responsavel" placeholder="Ex: Oficina" />
+          </label>
+
+          <label class="campo-maior"
+            >Observações
+            <textarea id="observacoes" rows="3"></textarea>
+          </label>
+
+          <div class="acoes campo-maior">
+            <button
+              type="button"
+              class="btn-secundario"
+              data-fechar="modalMaquina"
+            >
+              Cancelar
+            </button>
+            <button type="submit" class="btn-principal">Salvar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL DETALHES -->
+    <div id="modalDetalhes" class="modal oculto">
+      <div class="modal-caixa grande">
+        <div class="modal-topo">
+          <div>
+            <h2 id="detalheNome">Máquina</h2>
+            <p id="detalheSubtitulo"></p>
+          </div>
+          <button class="btn-fechar" data-fechar="modalDetalhes">×</button>
+        </div>
+
+        <div class="abas">
+          <button class="aba ativa" data-aba="dados">Dados</button>
+          <button class="aba" data-aba="manutencoes">Manutenções</button>
+          <button class="aba" data-aba="documentos">Documentos</button>
+        </div>
+
+        <section id="abaDados" class="conteudo-aba"></section>
+
+        <section id="abaManutencoes" class="conteudo-aba oculto">
+          <form id="formManutencao" class="form-grid compacto">
+            <input type="hidden" id="manutencaoMaquinaId" />
+
+            <label
+              >Data
+              <input id="manutencaoData" type="date" required />
+            </label>
+
+            <label
+              >Tipo
+              <select id="manutencaoTipo">
+                <option>Preventiva</option>
+                <option>Corretiva</option>
+                <option>Inspeção</option>
+              </select>
+            </label>
+
+            <label
+              >Responsável
+              <input id="manutencaoResponsavel" />
+            </label>
+
+            <label
+              >Custo
+              <input id="manutencaoCusto" type="number" step="0.01" />
+            </label>
+
+            <label class="campo-maior"
+              >Serviço realizado
+              <textarea id="manutencaoServico" rows="3" required></textarea>
+            </label>
+
+            <div class="acoes campo-maior">
+              <button class="btn-principal" type="submit">
+                Adicionar manutenção
+              </button>
+            </div>
+          </form>
+
+          <div id="listaManutencoes" class="lista-interna"></div>
+        </section>
+
+        <section id="abaDocumentos" class="conteudo-aba oculto">
+          <form id="formDocumento" class="form-grid compacto">
+            <input type="hidden" id="documentoMaquinaId" />
+
+            <label
+              >Nome do documento
+              <input
+                id="documentoNome"
+                required
+                placeholder="Ex: Laudo Técnico 2026"
+              />
+            </label>
+
+            <label
+              >Tipo
+              <select id="documentoTipo">
+                <option>Manual</option>
+                <option>Nota Fiscal</option>
+                <option>Laudo</option>
+                <option>Certificado</option>
+                <option>Garantia</option>
+                <option>Outro</option>
+              </select>
+            </label>
+
+            <label
+              >Validade
+              <input id="documentoValidade" type="date" />
+            </label>
+
+            <label
+              >Arquivo
+              <input id="documentoArquivo" type="file" />
+            </label>
+
+            <label class="campo-maior"
+              >Observações
+              <textarea id="documentoObs" rows="3"></textarea>
+            </label>
+
+            <div class="acoes campo-maior">
+              <button class="btn-principal" type="submit">
+                Adicionar documento
+              </button>
+            </div>
+          </form>
+
+          <div id="listaDocumentos" class="lista-interna"></div>
+        </section>
+      </div>
+    </div>
+
+    <script>
+      console.log("HTML carregou");
+
+      document
+        .getElementById("btnNovaMaquina")
+        .addEventListener("click", function () {
+          console.log("Clicou no botão");
+          document.getElementById("modalMaquina").classList.remove("oculto");
+        });
+    </script>
+  </body>
+</html>
