@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Controle de Peças</title>
+
+  <link rel="stylesheet" href="./css/pecas.css" />
+</head>
+<body>
+
+  <main class="container">
+
+    <header class="topo">
+      <div>
+        <h1>Peças</h1>
+        <p>Controle de recorrência de peças trocadas por máquina</p>
+      </div>
+
+      <button id="btnAbrirModal" class="btn-principal">
+        + Registrar Troca
+      </button>
+    </header>
+
+    <section class="resumo">
+      <div class="card-resumo">
+        <span>Máquinas</span>
+        <strong id="totalMaquinas">0</strong>
+      </div>
+
+      <div class="card-resumo">
+        <span>Trocas Registradas</span>
+        <strong id="totalTrocas">0</strong>
+      </div>
+
+      <div class="card-resumo">
+        <span>Peças Diferentes</span>
+        <strong id="totalPecas">0</strong>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="titulo-secao">Recorrência por Máquina</h2>
+      <div id="listaMaquinas" class="grid-maquinas"></div>
+    </section>
+
+  </main>
+
+  <div id="modalTroca" class="modal">
+    <div class="modal-content">
+      <button id="btnFecharModal" class="btn-fechar">×</button>
+
+      <h2>Registrar Troca de Peça</h2>
+
+      <div class="form-grid">
+        <select id="selectMaquina">
+          <option value="">Selecione a máquina</option>
+        </select>
+
+        <input id="nomePeca" type="text" placeholder="Nome da peça. Ex: Pneu" />
+
+        <input id="dataTroca" type="date" />
+
+        <input id="responsavelTroca" type="text" placeholder="Responsável pela troca" />
+
+        <textarea id="obsTroca" placeholder="Observação"></textarea>
+      </div>
+
+      <button id="btnSalvarTroca" class="btn-salvar">
+        Salvar Troca
+      </button>
+    </div>
+  </div>
+
+  <script type="module" src="./js/pecas.js"></script>
+</body>
+</html>
