@@ -1,16 +1,28 @@
-const STORAGE_KEY = "oficina_maquinas";
+import {
+  collection,
+  addDoc,
+  getDocs,
+  updateDoc,
+  deleteDoc,
+  doc
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
-let maquinas = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+import {
+  getStorage,
+  ref,
+  uploadBytes,
+  getDownloadURL
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-storage.js";
+
+import { db } from "../../firebase.js";
+
+const storage = getStorage();
+
+let maquinas = [];
 let maquinaSelecionadaId = null;
 
 const $ = (id) => document.getElementById(id);
-
-const modalMaquina = $("modalMaquina");
-const modalDetalhes = $("modalDetalhes");
-
-function salvarLocal() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(maquinas));
-}
+const maquinasRef = collection(db, "maquinas");
 
 function gerarId() {
   return Date.now().toString();
@@ -49,6 +61,20 @@ function limparFormularioMaquina() {
   $("maquinaId").value = "";
   $("formMaquina").reset();
   $("tituloModalMaquina").textContent = "Cadastrar Máquina";
+}
+
+async function carregarMaquinas() {
+  const lista = $("listaMaquinas");
+  lista.innerHTML = `<div class="vazio">Carregando máquinas...</div>`;
+
+  const snapshot = await getDocs(maquinasRef);
+
+  maquinas = snapshot.docs.map((documento) => ({
+    id: documento.id,
+    ...documento.data(),
+  }));
+
+  renderMaquinas();
 }
 
 function renderCards() {
@@ -103,13 +129,12 @@ function renderMaquinas() {
   renderCards();
 }
 
-function salvarMaquina(event) {
+async function salvarMaquina(event) {
   event.preventDefault();
 
   const id = $("maquinaId").value;
 
   const dados = {
-    id: id || gerarId(),
     nome: $("nome").value.trim(),
     numeroInterno: $("numeroInterno").value.trim(),
     marca: $("marca").value.trim(),
@@ -119,31 +144,38 @@ function salvarMaquina(event) {
     status: $("status").value,
     responsavel: $("responsavel").value.trim(),
     observacoes: $("observacoes").value.trim(),
-    manutencoes: [],
-    documentos: [],
   };
 
-  if (id) {
-    maquinas = maquinas.map((m) => {
-      if (m.id === id) {
-        return {
-          ...m,
-          ...dados,
-          manutencoes: m.manutencoes || [],
-          documentos: m.documentos || [],
-        };
-      }
-
-      return m;
-    });
-  } else {
-    maquinas.push(dados);
+  if (!dados.nome) {
+    alert("Informe o nome da máquina.");
+    return;
   }
 
-  salvarLocal();
+  if (id) {
+    await updateDoc(doc(db, "maquinas", id), dados);
+  } else {
+    await addDoc(maquinasRef, {
+      ...dados,
+      manutencoes: [],
+      documentos: [],
+      criadoEm: new Date(),
+    });
+  }
+
   fecharModal("modalMaquina");
   limparFormularioMaquina();
-  renderMaquinas();
+  await carregarMaquinas();
+}
+
+async function excluirMaquina(id) {
+  const m = maquinas.find((item) => item.id === id);
+  if (!m) return;
+
+  const confirmar = confirm(`Excluir a máquina "${m.nome}"?`);
+  if (!confirmar) return;
+
+  await deleteDoc(doc(db, "maquinas", id));
+  await carregarMaquinas();
 }
 
 function editarMaquina(id) {
@@ -164,18 +196,6 @@ function editarMaquina(id) {
   $("observacoes").value = m.observacoes || "";
 
   abrirModal("modalMaquina");
-}
-
-function excluirMaquina(id) {
-  const m = maquinas.find((item) => item.id === id);
-  if (!m) return;
-
-  const confirmar = confirm(`Excluir a máquina "${m.nome}"?`);
-  if (!confirmar) return;
-
-  maquinas = maquinas.filter((item) => item.id !== id);
-  salvarLocal();
-  renderMaquinas();
 }
 
 function abrirDetalhes(id) {
@@ -259,7 +279,7 @@ function trocarAba(aba) {
   $("abaDocumentos").classList.toggle("oculto", aba !== "documentos");
 }
 
-function salvarManutencao(event) {
+async function salvarManutencao(event) {
   event.preventDefault();
 
   const maquinaId = $("manutencaoMaquinaId").value;
@@ -278,9 +298,13 @@ function salvarManutencao(event) {
   maquina.manutencoes = maquina.manutencoes || [];
   maquina.manutencoes.unshift(manutencao);
 
-  salvarLocal();
+  await updateDoc(doc(db, "maquinas", maquinaId), {
+    manutencoes: maquina.manutencoes,
+  });
+
   $("formManutencao").reset();
-  renderManutencoes(maquina);
+  await carregarMaquinas();
+  abrirDetalhes(maquinaId);
 }
 
 function renderManutencoes(maquina) {
@@ -307,40 +331,72 @@ function renderManutencoes(maquina) {
   `).join("");
 }
 
-function excluirManutencao(maquinaId, manutencaoId) {
+async function excluirManutencao(maquinaId, manutencaoId) {
   const maquina = maquinas.find((m) => m.id === maquinaId);
   if (!maquina) return;
 
-  maquina.manutencoes = maquina.manutencoes.filter((m) => m.id !== manutencaoId);
+  maquina.manutencoes = (maquina.manutencoes || []).filter(
+    (m) => m.id !== manutencaoId
+  );
 
-  salvarLocal();
-  renderManutencoes(maquina);
+  await updateDoc(doc(db, "maquinas", maquinaId), {
+    manutencoes: maquina.manutencoes,
+  });
+
+  await carregarMaquinas();
+  abrirDetalhes(maquinaId);
 }
 
-function salvarDocumento(event) {
+async function salvarDocumento(event) {
   event.preventDefault();
 
-  const maquinaId = $("documentoMaquinaId").value;
-  const maquina = maquinas.find((m) => m.id === maquinaId);
-  if (!maquina) return;
+  try {
+    const maquinaId = $("documentoMaquinaId").value;
+    const maquina = maquinas.find((m) => m.id === maquinaId);
 
-  const arquivo = $("documentoArquivo").files[0];
+    if (!maquina) return;
 
-  const documento = {
-    id: gerarId(),
-    nome: $("documentoNome").value.trim(),
-    tipo: $("documentoTipo").value,
-    validade: $("documentoValidade").value,
-    arquivoNome: arquivo ? arquivo.name : "",
-    observacoes: $("documentoObs").value.trim(),
-  };
+    const arquivo = $("documentoArquivo").files[0];
 
-  maquina.documentos = maquina.documentos || [];
-  maquina.documentos.unshift(documento);
+    if (!arquivo) {
+      alert("Selecione um arquivo para anexar.");
+      return;
+    }
 
-  salvarLocal();
-  $("formDocumento").reset();
-  renderDocumentos(maquina);
+    const arquivoNome = arquivo.name;
+    const caminhoArquivo = `maquinas/${maquinaId}/${Date.now()}_${arquivoNome}`;
+
+    const storageRef = ref(storage, caminhoArquivo);
+
+    await uploadBytes(storageRef, arquivo);
+
+    const arquivoURL = await getDownloadURL(storageRef);
+
+    const documento = {
+      id: gerarId(),
+      nome: $("documentoNome").value.trim(),
+      tipo: $("documentoTipo").value,
+      validade: $("documentoValidade").value,
+      arquivoNome,
+      arquivoURL,
+      observacoes: $("documentoObs").value.trim(),
+    };
+
+    maquina.documentos = maquina.documentos || [];
+    maquina.documentos.unshift(documento);
+
+    await updateDoc(doc(db, "maquinas", maquinaId), {
+      documentos: maquina.documentos,
+    });
+
+    $("formDocumento").reset();
+
+    await carregarMaquinas();
+    abrirDetalhes(maquinaId);
+  } catch (erro) {
+    console.error("Erro ao salvar documento:", erro);
+    alert("Erro ao salvar documento. Olha o console para ver o motivo.");
+  }
 }
 
 function renderDocumentos(maquina) {
@@ -359,7 +415,10 @@ function renderDocumentos(maquina) {
           <strong>${d.nome}</strong>
           <p>${d.tipo} ${d.validade ? `| Validade: ${formatarData(d.validade)}` : ""}</p>
           <small>
-            Arquivo: ${d.arquivoNome || "Nenhum arquivo selecionado"}
+            Arquivo:
+            ${d.arquivoURL
+              ? `<a href="${d.arquivoURL}" target="_blank">${d.arquivoNome}</a>`
+              : "Nenhum arquivo selecionado"}
             ${d.observacoes ? ` | Obs: ${d.observacoes}` : ""}
           </small>
         </div>
@@ -370,17 +429,36 @@ function renderDocumentos(maquina) {
   `).join("");
 }
 
-function excluirDocumento(maquinaId, documentoId) {
+async function excluirDocumento(maquinaId, documentoId) {
   const maquina = maquinas.find((m) => m.id === maquinaId);
   if (!maquina) return;
 
-  maquina.documentos = maquina.documentos.filter((d) => d.id !== documentoId);
+  maquina.documentos = (maquina.documentos || []).filter(
+    (d) => d.id !== documentoId
+  );
 
-  salvarLocal();
-  renderDocumentos(maquina);
+  await updateDoc(doc(db, "maquinas", maquinaId), {
+    documentos: maquina.documentos,
+  });
+
+  await carregarMaquinas();
+  abrirDetalhes(maquinaId);
 }
 
+window.abrirDetalhes = abrirDetalhes;
+window.editarMaquina = editarMaquina;
+window.excluirMaquina = excluirMaquina;
+window.excluirManutencao = excluirManutencao;
+window.excluirDocumento = excluirDocumento;
+
 document.addEventListener("DOMContentLoaded", () => {
+  const toggleSidebar = document.getElementById("toggleSidebar");
+  const sidebar = document.getElementById("sidebar");
+
+  toggleSidebar.addEventListener("click", () => {
+    sidebar.classList.toggle("aberta");
+  });
+
   $("btnNovaMaquina").addEventListener("click", () => {
     limparFormularioMaquina();
     abrirModal("modalMaquina");
@@ -400,15 +478,5 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.addEventListener("click", () => trocarAba(btn.dataset.aba));
   });
 
-  renderMaquinas();
+  carregarMaquinas();
 });
-
-document.querySelectorAll("[data-fechar]").forEach((btn) => {
-  btn.addEventListener("click", () => fecharModal(btn.dataset.fechar));
-});
-
-document.querySelectorAll(".aba").forEach((btn) => {
-  btn.addEventListener("click", () => trocarAba(btn.dataset.aba));
-});
-
-renderMaquinas();

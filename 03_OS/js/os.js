@@ -145,7 +145,7 @@ Object.values(campos).forEach((campo) => {
   campo.addEventListener("change", atualizarPreview);
 });
 
-function atualizarPreview(){
+function atualizarPreview() {
   preview.pNumeroOS.textContent =
     campos.numeroOS.value || "---";
 
@@ -196,12 +196,12 @@ function atualizarPreview(){
 
 salvarOS.addEventListener("click", async () => {
 
-  if(!campos.numeroOS.value || !campos.dataOS.value || !campos.maquinaOS.value){
+  if (!campos.numeroOS.value || !campos.dataOS.value || !campos.maquinaOS.value) {
     alert("Preencha pelo menos número da OS, data e máquina.");
     return;
   }
 
-    // VERIFICA SE JÁ EXISTE UMA OS COM O MESMO NÚMERO
+  // VERIFICA SE JÁ EXISTE UMA OS COM O MESMO NÚMERO
 
   const numeroDigitado =
     campos.numeroOS.value.trim();
@@ -223,7 +223,7 @@ salvarOS.addEventListener("click", async () => {
 
     });
 
-  if(osExistente){
+  if (osExistente) {
 
     alert("Já existe uma Ordem de Serviço com esse número.");
 
@@ -251,14 +251,14 @@ salvarOS.addEventListener("click", async () => {
     criadoEm: serverTimestamp()
   };
 
-  try{
+  try {
     await addDoc(collection(db, "ordensServico"), novaOS);
 
     alert("Ordem de Serviço salva com sucesso!");
 
     limparFormulario();
 
-  }catch(error){
+  } catch (error) {
     console.error(error);
     alert("Erro ao salvar OS.");
   }
@@ -267,11 +267,11 @@ salvarOS.addEventListener("click", async () => {
 
 /* CARREGAR OS */
 
-async function carregarOS(){
+async function carregarOS() {
 
   listaOS.innerHTML = "<p>Carregando ordens de serviço...</p>";
 
-  try{
+  try {
     const q = query(
       collection(db, "ordensServico"),
       orderBy("criadoEm", "desc")
@@ -290,7 +290,7 @@ async function carregarOS(){
 
     renderizarOS();
 
-  }catch(error){
+  } catch (error) {
     console.error(error);
     listaOS.innerHTML = "<p>Erro ao carregar ordens de serviço.</p>";
   }
@@ -304,7 +304,7 @@ async function carregarOS(){
   filtro.addEventListener("change", renderizarOS);
 });
 
-function renderizarOS(){
+function renderizarOS() {
 
   const busca =
     filtroBusca.value.toLowerCase();
@@ -322,7 +322,7 @@ function renderizarOS(){
 
     const texto =
       `${os.numero} ${os.maquina} ${os.tipoServico} ${os.descricao}`
-      .toLowerCase();
+        .toLowerCase();
 
     const passaBusca =
       texto.includes(busca);
@@ -339,7 +339,7 @@ function renderizarOS(){
     return passaBusca && passaStatus && passaTipo && passaData;
   });
 
-  if(filtradas.length === 0){
+  if (filtradas.length === 0) {
     listaOS.innerHTML = "<p>Nenhuma OS encontrada.</p>";
     return;
   }
@@ -353,8 +353,8 @@ function renderizarOS(){
 
     const classeStatus =
       os.status
-      .toLowerCase()
-      .replaceAll(" ", "-");
+        .toLowerCase()
+        .replaceAll(" ", "-");
 
     card.innerHTML = `
   <h3>${os.tipoServico || "Serviço"} - ${os.maquina || "Máquina"}</h3>
@@ -373,15 +373,15 @@ function renderizarOS(){
 
     card.addEventListener("click", (e) => {
 
-  if(e.target.classList.contains("btn-excluir-card")){
-    osParaExcluir = os.id;
-    modalExcluir.classList.remove("oculto");
-    return;
-  }
+      if (e.target.classList.contains("btn-excluir-card")) {
+        osParaExcluir = os.id;
+        modalExcluir.classList.remove("oculto");
+        return;
+      }
 
-  abrirModalDetalhes(os);
+      abrirModalDetalhes(os);
 
-});
+    });
 
     listaOS.appendChild(card);
 
@@ -399,7 +399,7 @@ exportarPDF.addEventListener("click", () => {
 
 limparOS.addEventListener("click", limparFormulario);
 
-function limparFormulario(){
+function limparFormulario() {
 
   Object.values(campos).forEach((campo) => {
     campo.value = "";
@@ -413,9 +413,9 @@ function limparFormulario(){
 
 /* DATA */
 
-function formatarData(data){
+function formatarData(data) {
 
-  if(!data){
+  if (!data) {
     return "";
   }
 
@@ -436,7 +436,7 @@ salvarOS.addEventListener(
 
       indiceOS++;
 
-      if(indiceOS < osTeste.length){
+      if (indiceOS < osTeste.length) {
 
         carregarOSTeste();
 
@@ -454,11 +454,11 @@ cancelarExcluir.addEventListener("click", () => {
 
 confirmarExcluir.addEventListener("click", async () => {
 
-  if(!osParaExcluir){
+  if (!osParaExcluir) {
     return;
   }
 
-  try{
+  try {
 
     await deleteDoc(
       doc(db, "ordensServico", osParaExcluir)
@@ -469,7 +469,7 @@ confirmarExcluir.addEventListener("click", async () => {
 
     carregarOS();
 
-  }catch(error){
+  } catch (error) {
 
     console.error(error);
     alert("Erro ao excluir OS.");
@@ -478,7 +478,7 @@ confirmarExcluir.addEventListener("click", async () => {
 
 });
 
-function abrirModalDetalhes(os){
+function abrirModalDetalhes(os) {
 
   detalheTitulo.textContent =
     `${os.numero || "OS"} - ${os.maquina || "Máquina"}`;
